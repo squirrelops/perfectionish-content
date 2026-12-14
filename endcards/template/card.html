@@ -1,36 +1,33 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- perfectionish monthly end card, design B (scrapbook). Sizes come from render.py via CSS variables. -->
 <style>
 @font-face{font-family:DMS;src:url(node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2)}
 @font-face{font-family:DMS;font-style:italic;src:url(node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2)}
 @font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
-@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
 @font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
-:root{--esp:#2F2218;--bone:#EEE6DD;--cog:#8B5A3C;--lcog:#BC8763;--mush:#B7A89A}
+:root{--esp:#2F2218;--bone:#EEE6DD;--cog:#8B5A3C;--olive:#5C6247}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:var(--H);background:var(--esp);overflow:hidden}
-.stage{position:relative;width:1080px;height:var(--H);background:radial-gradient(ellipse at 50% 38%,#3a2a1e 0%,var(--esp) 62%)}
-.grain{position:absolute;inset:0;background:url(src/grain.png);opacity:.07;mix-blend-mode:overlay}
-/* content box: whole card on carousels, safe zone on Reels */
-.box{position:absolute;left:var(--BX);top:var(--BY);width:var(--BW);height:var(--BH);border:2px solid rgba(238,230,221,.55);border-radius:28px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--bone)}
-.box::after{content:"";position:absolute;inset:10px;border:1px solid rgba(188,135,99,.35);border-radius:20px;pointer-events:none}
-.month{font:600 17px Inter;letter-spacing:.32em;text-transform:uppercase;color:var(--lcog);margin-bottom:26px}
-.ph{position:relative;width:var(--PH);height:var(--PH);margin-bottom:calc(var(--PH)*.24)}
-.ph img.face{width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid var(--bone);box-shadow:0 0 0 10px var(--esp),0 0 0 12px var(--lcog)}
-.ph img.sprig{position:absolute;left:50%;bottom:calc(var(--PH)*-.36);width:calc(var(--PH)*1.0);transform:translateX(-50%) rotate(-3deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
-h1{font:400 var(--H1)/1 DMS;letter-spacing:-.01em;margin-bottom:var(--G1)}
-h1 i{color:var(--lcog)}
-.lines{font:400 var(--LN)/1.5 Inter;color:var(--bone);margin-bottom:var(--G2)}
-.promise{font:italic 400 var(--PR)/1.18 DMS;max-width:760px;color:var(--bone);margin-bottom:var(--G3)}
-.btn{font:600 var(--BT) Inter;letter-spacing:.14em;text-transform:uppercase;background:var(--bone);color:var(--esp);padding:20px 46px;border-radius:999px}
+html,body{width:1080px;height:var(--H);overflow:hidden;background:var(--bone)}
+.c{position:relative;width:1080px;height:var(--H);background:var(--bone);color:var(--esp)}
+.grain{position:absolute;inset:0;background:url(src/grain.png);opacity:.08;mix-blend-mode:overlay;pointer-events:none}
+.pol{position:absolute;left:var(--PX);top:var(--PY);width:var(--PW);background:#fbf7f2;padding:calc(var(--PW)*.046) calc(var(--PW)*.046) calc(var(--PW)*.17);transform:rotate(-4deg);box-shadow:0 18px 40px rgba(47,34,24,.25)}
+.pol .img{width:100%;aspect-ratio:472/540;background:url(src/site_graded.jpg) center 15%/cover}
+.pol span{position:absolute;bottom:calc(var(--PW)*.046);left:0;right:0;text-align:center;font:italic 400 calc(var(--PW)*.077) DMS;color:var(--cog)}
+.tape{position:absolute;left:calc(var(--PX) + var(--PW)*.35);top:calc(var(--PY) - 24px);width:calc(var(--PW)*.33);height:46px;background:rgba(188,135,99,.55);transform:rotate(3deg)}
+.sprig{position:absolute;left:calc(var(--PX) + var(--PW)*.68);top:calc(var(--PY) - 50px);width:calc(var(--PW)*.5);transform:rotate(16deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+.note{position:absolute;left:var(--NX);top:var(--NY);background:var(--olive);color:var(--bone);padding:32px 32px;transform:rotate(3deg);box-shadow:0 14px 30px rgba(47,34,24,.25);font:400 var(--NF)/1.5 Inter;white-space:nowrap}
+.note b{display:block;font:600 calc(var(--NF)*.64) Inter;letter-spacing:.24em;text-transform:uppercase;color:#d8c8a8;margin-bottom:12px}
+.bottom{position:absolute;left:var(--BX);right:var(--BR);top:var(--BT0)}
+h1{font:400 var(--H1)/1.02 DMS}
+h1 i{color:var(--cog)}
+.pr{font:italic 400 var(--PR)/1.25 DMS;margin:var(--G1) 0 var(--G2)}
+.btn{display:inline-block;font:600 var(--BT) Inter;letter-spacing:.14em;text-transform:uppercase;padding:20px 44px;border-radius:999px;background:var(--esp);color:var(--bone)}
 </style></head><body>
-<div class="stage"><div class="grain"></div>
-<div class="box">
-  <div class="month">December</div>
-  <div class="ph"><img class="face" src="src/face.jpg"><img class="sprig" src="src/sprig.png"></div>
-  <h1>Hi, I’m <i>Stephanie.</i></h1>
-  <div class="lines">Running operations by day.<br>Wrapping gifts at midnight.<br>Starting businesses instead of doing laundry.</div>
-  <div class="promise">If your December is held together with sticky notes and good intentions, follow along. The good enough club saved you a seat.</div>
-  <div class="btn">Follow @itsperfection.ish</div>
-</div></div>
-</body></html>
+<div class="c">
+ <div class="pol"><div class="img"></div><span>Hi, I’m Stephanie.</span></div><div class="tape"></div><img class="sprig" src="src/sprig.png">
+ <div class="note"><b id="month">This December</b><span id="lines">Running operations by day.<br>Wrapping gifts at midnight.<br>Starting businesses<br>instead of doing laundry.</span></div>
+ <div class="bottom"><h1 id="head">Welcome to the<br><i>good enough</i> club.</h1>
+  <div class="pr" id="promise">If your December is held together with sticky notes and good intentions, follow along.</div>
+  <span class="btn">Follow @itsperfection.ish</span></div>
+ <div class="grain"></div>
+</div></body></html>

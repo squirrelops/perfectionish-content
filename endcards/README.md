@@ -2,6 +2,6 @@
 
 Last slide of every carousel and last 3 seconds of every Reel. A new one each month.
 
-- `template/card.html` + `template/render.py`: the layout (Espresso card, photo circle, seasonal Kittl element, three "this month" lines, italic promise, follow button). Renders a 1080x1350 carousel slide and a 1080x1920 Reel frame whose content sits inside Instagram's safe zone (x 140 to 940, y 270 to 1440).
-- Each month changes: the month label, the seasonal element (Kittl, real-photo look, transparent background), the three lines and the promise. Photo, layout, colors and the follow button stay the same.
+- `template/card.html` + `template/render.py`: the layout, design B "scrapbook" (chosen 2026-12-13): Warm Bone background, taped instant photo of Stephanie (src/site_graded.jpg, her harperclinicutah.com headshot with the brand grade), seasonal Kittl element on the photo's corner, olive sticky note with three "this month" lines, headline "Welcome to the good enough club.", italic promise, Espresso follow button. Renders a 1080x1350 carousel slide and a 1080x1920 Reel frame whose content sits inside Instagram's safe zone (x 60 to 940, y 270 to 1440).
+- Each month changes: the note's month label, the seasonal element (Kittl, real-photo look, transparent background), the three lines and the promise. Photo, layout, headline, colors and the follow button stay the same. Text lives in card.html ids month, lines, promise.
 - `YYYY-MM/`: that month's files (`-carousel.png`, `-reel.png`, `-reel.mp4` 2 s clip, and the seasonal element).
