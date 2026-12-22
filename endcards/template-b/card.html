@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- perfectionish monthly end card, template B "club card" (2026-12-22).
+     Espresso ground, wordmark, headline, a taped Warm Bone member card holding her graded headshot and the month's three lines,
+     italic promise, Warm Bone follow button, glitter snowflakes (or the month's seasonal stickers) from the kit.
+     render.py fills the text (#month, #lines, #promise) and the sticker images, and sets --H for the size.
+     The whole composition is 1080 x 1350; on the Reel frame it is scaled into Instagram's safe zone (x 60 to 940, y 270 to 1440). -->
+<style>
+:root{--esp:#2F2218;--bone:#EEE6DD;--cog:#8B5A3C;--lcog:#BC8763;--olive:#5C6247;--ox:#6B3A3A;--mush:#B7A89A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:var(--H);overflow:hidden;background:var(--esp)}
+.c{position:relative;width:1080px;height:var(--H);background:radial-gradient(ellipse at 30% 20%,#3d2d21 0%,var(--esp) 60%);color:var(--bone)}
+.grain{position:absolute;inset:0;background:url(../template/src/grain.png);opacity:.10;mix-blend-mode:overlay;pointer-events:none}
+.k{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:0 0;transform:translate(var(--KX),var(--KY)) scale(var(--KS))}
+.wm{position:absolute;left:90px;top:84px;font:400 44px/1 DMS;letter-spacing:-.005em;color:var(--bone)}
+.wm i{color:var(--lcog)}
+h1{position:absolute;left:90px;top:160px;width:900px;font:400 100px/1.0 DMS;color:var(--bone)}
+h1 i{color:var(--lcog)}
+.card{position:absolute;left:105px;top:430px;width:870px;height:470px;background:var(--bone);border-radius:14px;transform:rotate(-2.2deg);box-shadow:0 24px 50px rgba(0,0,0,.45);overflow:hidden;color:var(--esp)}
+.card .hd{height:62px;background:var(--olive);color:var(--bone);display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 150px;font:600 17px Inter;letter-spacing:.26em;text-transform:uppercase}
+.card .ph{position:absolute;left:34px;top:92px;width:282px;height:346px;background:url(../template/src/site_graded.jpg) center 14%/cover;border-radius:6px}
+.card .bd{position:absolute;left:352px;top:96px;right:30px}
+.card .lab{font:600 17px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--cog);margin-bottom:16px}
+.card .ln{font:400 34px/1.55 Inter;color:var(--esp);white-space:nowrap}
+.card .hi{position:absolute;left:352px;bottom:34px;font:italic 400 42px/1 DMS;color:var(--cog)}
+.tape{position:absolute;left:44px;top:402px;width:230px;transform:rotate(-32deg);opacity:.93;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.flake{position:absolute;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.f1{left:840px;top:360px;width:190px;transform:rotate(12deg)}
+.f2{left:880px;top:70px;width:96px;transform:rotate(-14deg);filter:saturate(.55) sepia(.15) brightness(.97) drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.f3{left:880px;top:1010px;width:110px;transform:rotate(22deg)}
+.pr{position:absolute;left:90px;top:975px;width:780px;font:italic 400 38px/1.25 DMS;color:var(--bone)}
+.btn{position:absolute;left:90px;top:1150px;font:600 22px Inter;letter-spacing:.14em;text-transform:uppercase;padding:22px 46px;border-radius:999px;background:var(--bone);color:var(--esp)}
+</style></head><body>
+<div class="c">
+ <div class="k">
+  <div class="wm">perfection<i>ish</i></div>
+  <img class="flake f2" id="f2" src="../../stickers/snowflake-glitter-gold.png">
+  <h1>Welcome to the<br><i>good enough</i> club.</h1>
+  <div class="card">
+   <div class="hd"><span>The good enough club&nbsp;&nbsp;·&nbsp;&nbsp;Member card</span></div>
+   <div class="ph"></div>
+   <div class="bd"><div class="lab" id="month">This January</div><div class="ln" id="lines">No “new year, new me.”<br>Same me, more rest.<br>Half the list is a win.</div></div>
+   <div class="hi">Hi, I’m Stephanie.</div>
+  </div>
+  <img class="tape" src="../../stickers/tape-masking.png">
+  <img class="flake f1" id="f1" src="../../stickers/snowflake-glitter-silver.png">
+  <div class="pr" id="promise">If you’re walking into January tired instead of transformed, follow along.</div>
+  <img class="flake f3" id="f3" src="../../stickers/snowflake-glitter-silver.png">
+  <span class="btn">Follow @itsperfection.ish</span>
+ </div>
+ <div class="grain"></div>
+</div></body></html>
