@@ -20,10 +20,12 @@ em{{font-style:italic}}
 def img(src, x, y, w, rot=0, z=1, extra=''):
     return f'<img class="a" src="{src}" style="left:{x}px;top:{y}px;width:{w}px;transform:rotate({rot}deg);z-index:{z};{extra}">'
 
+import os
+T1=int(os.environ.get('TOP1',622));T2=int(os.environ.get('TOP2',802))
 BEATS = {
 # Beat 1: hook on the kraft label, held at the top by masking tape
 'b1': img(S+'paper-kraft-label.png', 125, 525, 800, -2, 1)
-    + '<div class="a serif" id="t1" style="left:195px;top:640px;width:660px;font-size:88px;color:#2F2218;text-align:center;transform:rotate(-2deg);z-index:3">Trusted with the <span id="bud">budget</span> at work.</div>'
+    + '<div class="a serif" id="t1" style="left:195px;top:'+str(T1)+'px;width:660px;font-size:88px;line-height:104px;color:#2F2218;text-align:center;transform:rotate(-2deg);z-index:3">Trusted with the<i id="bl1" style="display:inline-block;width:0;height:0"></i> <span id="bud" style="margin-right:34px">budget</span>at work.<i id="bl2" style="display:inline-block;width:0;height:0"></i></div>'
     + img(S+'marker-circle-oxblood.png', 0, 0, 380, -3, 4, 'display:none" id="circ')
     + img(S+'tape-masking.png', 380, 470, 330, 4, 5)
     + img(S+'star-scribble-bone.png', 800, 1040, 120, 12, 2),
@@ -45,17 +47,16 @@ BEATS = {
     + img(S+'washi-cream-wave.png', 420, 385, 260, -5, 5)
     + img(S+'marker-heart-cognac.png', 770, 1150, 140, 14, 4),
 # Cover overlay (1080x1920 frame; grid crop is y 240-1680)
-'cover': '<div class="a lab" style="left:300px;top:640px;width:480px;padding:14px 0;background:#2F2218;color:#EEE6DD;font-size:26px;text-align:center;transform:rotate(-2deg);z-index:6">for the working moms</div>'
+'cover': '<div class="a lab" style="left:240px;top:606px;width:600px;padding:12px 0 30px;background:#2F2218;color:#EEE6DD;font-size:34px;text-align:center;transform:rotate(-2deg);z-index:6">for the working moms</div>'
     + img(S+'paper-kraft-label.png', 125, 705, 800, -2, 1)
-    + '<div class="a serif" style="left:195px;top:820px;width:660px;font-size:88px;color:#2F2218;text-align:center;transform:rotate(-2deg);z-index:3">Trusted with the <span id="bud">budget</span> at work.</div>'
+    + '<div class="a serif" style="left:195px;top:'+str(T2)+'px;width:660px;font-size:88px;line-height:104px;color:#2F2218;text-align:center;transform:rotate(-2deg);z-index:3">Trusted with the<i id="bl1" style="display:inline-block;width:0;height:0"></i> <span id="bud" style="margin-right:34px">budget</span>at work.<i id="bl2" style="display:inline-block;width:0;height:0"></i></div>'
     + img(S+'marker-circle-oxblood.png', 0, 0, 380, -3, 4, 'display:none" id="circ')
-    + img(S+'tape-masking.png', 600, 690, 300, 8, 5)
-    + img(S+'arrow-swoop-cognac.png', 140, 1190, 170, 160, 4),
+    + img(S+'tape-masking.png', 215, 694, 330, -4, 7),
 }
 
 CIRCLE_JS = """(()=>{const s=document.getElementById('bud');const c=document.getElementById('circ');if(!s||!c)return null;
-const r=s.getBoundingClientRect();const w=r.width*1.24;c.style.width=w+'px';c.style.display='block';
-const h=w*346/1121;c.style.left=(r.left+r.width/2-w/2-12)+'px';c.style.top=(r.top+r.height/2-h/2-4)+'px';return [r.left,r.top,r.right,r.bottom]})()"""
+const r=s.getBoundingClientRect();const w=r.width*1.2;c.style.width=w+'px';c.style.display='block';
+const h=w*346/1121;c.style.left=(r.left+r.width/2-w/2-16)+'px';c.style.top=(r.top+r.height/2-h/2-4)+'px';return [r.left,r.top,r.right,r.bottom]})()"""
 
 async def main(names):
     async with async_playwright() as p:
@@ -69,6 +70,7 @@ async def main(names):
             await pg.evaluate(CIRCLE_JS)
             bb = await pg.evaluate("[...document.querySelectorAll('.a')].map(e=>{const r=e.getBoundingClientRect();return [(e.id||e.className||'').slice(0,12),(e.src||'').split('/').pop().slice(0,22),Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)]})")
             for x in bb: print(n, x)
+            print(n,'BASE',await pg.evaluate("[...document.querySelectorAll('#bl1,#bl2')].map(e=>Math.round(e.getBoundingClientRect().top))"))
             await pg.screenshot(path=f'{B}/out/{n}.png', omit_background=True)
         await b.close()
 
