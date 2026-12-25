@@ -69,3 +69,4 @@ Library stickers from Kittl (free items only, never AI-generated, never drawn by
 | flame.png | Kittl library | elements/illustrations/1650628965453-29.svg | Warm hand-painted flame |
 | snowflake-glitter-silver.png | Kittl library (free) | elements/illustrations/1668456297749-snowflake_silver.png | Silver glitter snowflake, photo; winter, January |
 | snowflake-glitter-gold.png | Kittl library (free) | elements/illustrations/1668456294210-snowflake_gold.png | Gold glitter snowflake, photo; winter, January (tone down with saturate .55 + sepia .15) |
+| disco-ball-chrome.png | Kittl library (free) | elements/illustrations/1767947266534-260109_Chrome Sensation_01 Object 01.png | Chrome mirror disco ball, photo look; New Year, parties, celebrations |
