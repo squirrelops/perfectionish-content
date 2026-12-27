@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- perfectionish monthly end card, CLEAN version (2026-12-27, Stephanie: no stickers).
+     Design B scrapbook layout without the sticky note, seasonal cutout or stickers. The one real touch is her
+     graded headshot in the instant photo held by one strip of tape. Month lines are plain Inter text beside the photo.
+     render.py sets sizes (CSS variables), fonts and the text (#month, #lines, #promise). -->
+<style>
+:root{--esp:#2F2218;--bone:#EEE6DD;--cog:#8B5A3C;--olive:#5C6247}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:var(--H);overflow:hidden;background:var(--bone)}
+.c{position:relative;width:1080px;height:var(--H);background:var(--bone);color:var(--esp)}
+.grain{position:absolute;inset:0;background:url(../template/src/grain.png);opacity:.08;mix-blend-mode:overlay;pointer-events:none}
+.pol{position:absolute;left:var(--PX);top:var(--PY);width:var(--PW);background:#fbf7f2;padding:calc(var(--PW)*.046) calc(var(--PW)*.046) calc(var(--PW)*.17);transform:rotate(-4deg);box-shadow:0 18px 40px rgba(47,34,24,.25)}
+.pol .img{width:100%;aspect-ratio:472/540;background:url(../template/src/site_graded.jpg) center 15%/cover}
+.pol span{position:absolute;bottom:calc(var(--PW)*.046);left:0;right:0;text-align:center;font:italic 400 calc(var(--PW)*.077) DMS;color:var(--cog)}
+/* one strip of translucent paper tape across the photo's top edge */
+.tape{position:absolute;left:calc(var(--PX) + var(--PW)*.28);top:calc(var(--PY) - 30px);width:calc(var(--PW)*.44);height:calc(var(--PW)*.1);
+  background:linear-gradient(180deg,rgba(226,209,170,.88),rgba(214,194,152,.84) 55%,rgba(226,209,170,.86));transform:rotate(-2.5deg);
+  clip-path:polygon(0 4%,3% 0,6% 6%,9% 1%,12% 5%,88% 2%,91% 7%,94% 0,97% 5%,100% 2%,100% 96%,97% 100%,94% 94%,91% 99%,88% 95%,12% 98%,9% 93%,6% 100%,3% 95%,0 99%);
+  filter:drop-shadow(0 2px 3px rgba(47,34,24,.18))}
+.mo{position:absolute;left:var(--MX);top:var(--MY);width:var(--MW)}
+.mo b{display:block;font:600 var(--ML) Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--cog);margin-bottom:calc(var(--MF)*.7)}
+.mo .ln{display:block;font:400 var(--MF)/1.3 Inter;color:var(--esp);margin-bottom:calc(var(--MF)*.75);text-wrap:balance}
+.bottom{position:absolute;left:var(--BX);right:var(--BR);top:var(--BT0)}
+h1{font:400 var(--H1)/1.02 DMS}
+h1 i{color:var(--cog)}
+.pr{font:italic 400 var(--PR)/1.25 DMS;margin:var(--G1) 0 var(--G2)}
+.btn{display:inline-block;font:600 var(--BT) Inter;letter-spacing:.14em;text-transform:uppercase;padding:20px 44px;border-radius:999px;background:var(--esp);color:var(--bone)}
+</style></head><body>
+<div class="c">
+ <div class="pol"><div class="img"></div><span>Hi, I’m Stephanie.</span></div><div class="tape"></div>
+ <div class="mo"><b id="month">This month</b><div id="lines"></div></div>
+ <div class="bottom"><h1>Welcome to the<br><i>good enough</i> club.</h1>
+  <div class="pr" id="promise"></div>
+  <span class="btn">Follow @itsperfection.ish</span></div>
+ <div class="grain"></div>
+</div></body></html>
