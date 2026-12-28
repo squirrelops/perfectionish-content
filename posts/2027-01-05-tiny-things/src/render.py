@@ -32,21 +32,21 @@ S[1] = f"""<body style="background:{BONE}">
 </body>"""
 S[2] = thing(ESP, BONE, LCOG, LCOG, "Six extra minutes in the parked car.", "Engine off. Nobody needs you&nbsp;yet.")
 S[3] = thing(OLIVE, BONE, LCOG, "#E3C9B0", "The drive-thru drink you didn’t&nbsp;need.", "But definitely deserved.")
-S[4] = thing(OX, BONE, LCOG, "#D9B49A", "The podcast you finish in the driveway.", "Everyone inside can wait for the&nbsp;ending.")
+S[4] = thing(OX, BONE, LCOG, "#D9B49A", "The song you sit through before going&nbsp;in.", "Even the outro. Especially the&nbsp;outro.")
 S[5] = f"""<body style="background:{ESP}">
 <div class="ph" style="inset:0;background-image:url('{P}34483129.jpg');background-position:60% 70%"></div>
 <div style="position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(to bottom, rgba(47,34,24,.92) 0%, rgba(47,34,24,.78) 55%, rgba(47,34,24,0) 100%)"></div>
 <div class="dm" style="position:absolute;left:90px;right:90px;top:150px;color:{BONE};font-size:132px">One clean counter.</div>
 <div class="dm" style="position:absolute;left:90px;right:90px;top:470px;color:#E3C9B0;font-size:62px"><em>Just one. The rest can wait.</em></div>
 </body>"""
-S[6] = thing(COG, BONE, ESP, ESP, "A “no” you didn’t explain.", "Full sentence. No footnotes.")
+S[6] = thing(COG, BONE, BONE, BONE, "A “no” you didn’t explain.", "Full sentence. No footnotes.")
 S[7] = thing(ESP, BONE, LCOG, LCOG, "The alarm set nine minutes later.", "Not snoozing. Strategy.")
 S[8] = thing(MUSH, ESP, OX, OX, "The leftovers nobody else got&nbsp;to.", "Lunch: handled.")
 S[9] = f"""<body style="background:{OX}">
 <div class="dm" style="position:absolute;left:90px;right:90px;top:190px;color:{BONE};font-size:150px">Tiny wins.</div>
 <img src="{SIG_B}" style="position:absolute;left:300px;top:380px;width:640px">
 <div style="position:absolute;left:90px;right:90px;top:830px;height:2px;background:rgba(238,230,221,.35)"></div>
-<div class="in" style="position:absolute;left:90px;right:110px;top:890px;color:{BONE};font-weight:600;font-size:50px;line-height:1.28">Send this to the friend held together by iced coffee and a podcast.</div>
+<div class="in" style="position:absolute;left:90px;right:110px;top:890px;color:{BONE};font-weight:600;font-size:50px;line-height:1.28">Send this to the friend held together by coffee and one good song.</div>
 </body>"""
 
 with sync_playwright() as p:
