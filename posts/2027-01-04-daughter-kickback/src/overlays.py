@@ -27,7 +27,7 @@ def txt(html, top, size, align="left", left=90, width=830, cls="dm"):
 L = {}
 L["b1"] = scrim(230, 760, .66) + txt("Nobody warns you about the daughter <em>kickback.</em>", 350, 112)
 L["b2"] = scrim(230, 700) + txt("You gave her the eye roll.<br>She hands it back.<br><em>With interest.</em>", 350, 96)
-L["b3"] = scrim(230, 600) + txt("Raising a mini you is <em>karma with lip&nbsp;gloss.</em>", 350, 112)
+L["b3"] = scrim(200, 700, .8) + txt("Raising a mini you is <em>karma with lip&nbsp;gloss.</em>", 350, 112)
 L["b4"] = scrim(230, 600) + txt("Send this to the mom raising <em>a&nbsp;mini her.</em>", 350, 108)
 # cover text (on Cognac ground; italic turn in Warm Bone for contrast)
 L["c"] = txt("Nobody warns you about the daughter <em>kickback.</em>", 860, 120, "left", 100, 860, "dm b")

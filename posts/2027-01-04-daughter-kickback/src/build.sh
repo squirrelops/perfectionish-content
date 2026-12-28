@@ -20,8 +20,10 @@ seg $O/tmp/s2.mp4 $S/p7329806.mp4 2.0 5.0 1.1 "crop=1215:2160:980:0,eq=saturatio
 ffmpeg -v error -y -loop 1 -t 4.6 -i $S/ph3373740.jpg -loop 1 -t 4.6 -i $L/b3.png -filter_complex \
  "[0:v]crop=900:1600:560:0,scale=2160:3840,zoompan=z='1+0.0008*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,eq=brightness=-0.06:saturation=0.7,$GRADE[v];[v][1:v]overlay=0:0,format=yuv420p[o]" \
  -map "[o]" -an $ENC -frames:v 138 $O/tmp/s3.mp4
-# B4 send line 4.5 s: mother and adult daughter holding hands at the beach (Pexels 8817067)
-seg $O/tmp/s4.mp4 $S/p8817067.mp4 6.0 4.6 1 "crop=1215:2160:1480:0," $L/b4.png 4.5
+# B4 send line 4.5 s: mom and little daughter in matching outfits, back view (Pexels photo 7879678), slow push-in
+ffmpeg -v error -y -loop 1 -t 4.5 -i $S/ph7879678.jpg -loop 1 -t 4.5 -i $L/b4.png -filter_complex \
+ "[0:v]crop=2025:3600:190:0,scale=2160:3840,zoompan=z='1+0.0008*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,$GRADE[v];[v][1:v]overlay=0:0,format=yuv420p[o]" \
+ -map "[o]" -an $ENC -frames:v 135 $O/tmp/s4.mp4
 list=$O/tmp/list.txt; : > $list
 for p in s1 s2 s3 s4; do echo "file '$O/tmp/$p.mp4'" >> $list; done
 ffmpeg -v error -y -i $EC -an $ENC $O/tmp/ec.mp4; echo "file '$O/tmp/ec.mp4'" >> $list
