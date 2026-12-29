@@ -1,5 +1,5 @@
 #!/bin/bash
-# Team-without-you clean text Reel. 5 text beats + Jan clean end card. Silent track (sound attached in scheduler).
+# Team-without-you clean text Reel. Built with 5 beats; CD review cut beat 3 (build list, frames 252-386) to meet the 3-4 beat rule. Final: 4 text beats + Jan clean end card, 21.1 s.
 set -e
 W=$(cd "$(dirname "$0")" && pwd); S=$W/src; L=$W/layers; O=$W/out; mkdir -p $O/tmp
 EC=/home/claude/perfectionish-content/endcards/2027-01/2027-01-endcard-reel.mp4
